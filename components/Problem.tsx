@@ -58,8 +58,8 @@ export default function Problem() {
           className="border-l-4 border-blue-500 pl-6 max-w-2xl mx-auto"
         >
           <p className="text-2xl font-medium text-slate-700 italic leading-relaxed">
-            "하루 매출이 날씨에 따라 30% 달라지는데,
-            <br />근거 있는 대비를 할 수가 없어요."
+            &ldquo;하루 매출이 날씨에 따라 30% 달라지는데,
+            <br />근거 있는 대비를 할 수가 없어요.&rdquo;
           </p>
           <cite className="mt-3 block text-slate-500 not-italic text-sm">
             — 서울 마포구 골목 카페 사장님
