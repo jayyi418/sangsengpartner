@@ -1,62 +1,69 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { MessageCircle, TrendingUp, Lightbulb } from 'lucide-react'
 
-const cards = [
+const features = [
   {
-    Icon: MessageCircle,
-    iconBg: 'bg-blue-100',
-    iconColor: 'text-blue-600',
+    num: '01',
     title: 'SNS 트렌드 분석',
-    desc: '인스타·유튜브 트렌드를 실시간 분석해 우리 가게에 맞는 메뉴·마케팅 힌트를 드려요',
+    desc: '인스타그램·유튜브에서 우리 동네 소비 트렌드를 수집합니다. 어떤 메뉴가, 언제 뜨는지 — 이제 먼저 알 수 있습니다.',
+    detail: '키워드 언급량 추이 · 경쟁 업종 비교 · 주간 트렌드 변화율',
   },
   {
-    Icon: TrendingUp,
-    iconBg: 'bg-yellow-100',
-    iconColor: 'text-yellow-600',
+    num: '02',
     title: '유동인구 예측',
-    desc: '시간대·요일별 골목 유동인구를 예측해 영업시간과 재고를 최적화하세요',
+    desc: '공공 통신 데이터를 분석해 요일·시간대별 상권 유입 인구를 예측합니다. 재고와 인력을 미리 준비하세요.',
+    detail: '시간대별 예측 · 날씨 연동 보정 · 주말·공휴일 패턴',
   },
   {
-    Icon: Lightbulb,
-    iconBg: 'bg-blue-100',
-    iconColor: 'text-blue-600',
-    title: '맞춤 인사이트',
-    desc: '복잡한 데이터는 AI가 해석해 사장님 언어로 매주 리포트를 보내드려요',
+    num: '03',
+    title: '맞춤 주간 리포트',
+    desc: '복잡한 데이터는 AI가 해석합니다. 매주 월요일, 사장님 언어로 쓴 인사이트 리포트가 이메일로 도착합니다.',
+    detail: '앱 설치 불필요 · 이메일 수신 · 행동 권고안 포함',
   },
 ]
 
 export default function Features() {
   return (
-    <section className="bg-[#F8FAFC] py-24 lg:py-32">
+    <section className="bg-white py-24 lg:py-32">
       <div className="max-w-6xl mx-auto px-6">
-        <motion.h2
+
+        {/* 헤더 */}
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-3xl font-bold text-slate-900 text-center mb-14"
+          className="mb-16"
         >
-          상생 파트너스가 드리는 것
-        </motion.h2>
+          <p className="text-terracotta text-xs font-bold tracking-widest uppercase mb-3">기능</p>
+          <h2 className="font-myeongjo text-4xl lg:text-5xl text-tx-primary leading-tight">
+            상생파트너스가<br />드리는 것
+          </h2>
+        </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {cards.map((card, i) => (
+        {/* 기능 카드 */}
+        <div className="flex flex-col gap-5">
+          {features.map((f, i) => (
             <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              key={f.num}
+              initial={{ opacity: 0, x: -24 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="rounded-2xl bg-white/70 backdrop-blur-md border border-white/50 shadow-lg p-8 flex flex-col gap-5
-                         hover:scale-105 hover:-translate-y-2 hover:shadow-xl transition-all duration-300 cursor-default"
+              className="group border border-warm-border rounded-2xl p-7 flex flex-col md:flex-row md:items-center gap-5 hover:border-terracotta/40 hover:shadow-md transition-all duration-300 cursor-default bg-white"
             >
-              <div className={`w-12 h-12 rounded-xl ${card.iconBg} flex items-center justify-center`}>
-                <card.Icon className={`w-6 h-6 ${card.iconColor}`} />
+              <span className="font-myeongjo text-5xl font-bold text-terracotta/15 group-hover:text-terracotta/30 transition-colors shrink-0 w-14 leading-none">
+                {f.num}
+              </span>
+              <div className="flex-1">
+                <h3 className="font-bold text-xl text-tx-primary mb-2">{f.title}</h3>
+                <p className="text-tx-secondary leading-relaxed mb-3 text-base">{f.desc}</p>
+                <p className="text-xs text-tx-muted">{f.detail}</p>
               </div>
-              <h3 className="text-xl font-bold text-slate-900">{card.title}</h3>
-              <p className="text-base text-slate-600 leading-relaxed">{card.desc}</p>
+              <div className="shrink-0 w-9 h-9 rounded-full border border-warm-border group-hover:border-terracotta group-hover:bg-terracotta/5 flex items-center justify-center transition-all duration-200">
+                <span className="text-tx-muted group-hover:text-terracotta transition-colors text-sm">→</span>
+              </div>
             </motion.div>
           ))}
         </div>
